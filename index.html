@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shahid Khan — Web &amp; App Developer</title>
+  <meta name="description" content="I build fast, modern websites and AI web apps for your business. Landing pages, custom web apps, and AI-powered tools." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --text: #0f172a;
+      --card: #ffffff;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #16a34a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* ---------- Navbar ---------- */
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .navbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .logo {
+      font-size: 1.15rem; font-weight: 700; color: var(--text);
+      text-decoration: none; display: flex; align-items: center; gap: 8px;
+    }
+    .logo-badge {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--accent); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; font-weight: 800;
+    }
+    .nav-links { display: flex; align-items: center; gap: 26px; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-weight: 500;
+      font-size: 0.95rem; transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 22px; border-radius: 10px; border: none;
+      font-size: 0.95rem; font-weight: 600; text-decoration: none;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3); }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-outline { background: #fff; color: var(--accent); border: 1.5px solid var(--accent); }
+    .btn-outline:hover { background: var(--accent-soft); }
+    .btn-whatsapp { background: var(--success); color: #fff; box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3); }
+    .btn-whatsapp:hover { background: #15803d; transform: translateY(-1px); }
+
+    .menu-toggle {
+      display: none; background: none; border: 1.5px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; cursor: pointer; color: var(--text);
+      font-size: 1.1rem; line-height: 1;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 90px 0 70px; text-align: center; }
+    .hero-tag {
+      display: inline-block; background: var(--accent-soft); color: var(--accent-dark);
+      font-size: 0.85rem; font-weight: 600; padding: 6px 16px; border-radius: 999px;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+      line-height: 1.2; max-width: 820px; margin: 0 auto 20px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p { max-width: 600px; margin: 0 auto 34px; color: var(--muted); font-size: 1.1rem; }
+    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 70px 0; }
+    .section-head { text-align: center; max-width: 620px; margin: 0 auto 50px; }
+    .section-head h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; margin-bottom: 12px; }
+    .section-head p { color: var(--muted); }
+    .section-alt { background: var(--card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    /* ---------- Cards grid ---------- */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 30px 26px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1); }
+    .card-icon {
+      width: 50px; height: 50px; border-radius: 12px;
+      background: var(--accent-soft); color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 18px;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .card-meta {
+      margin-top: 16px; display: inline-block; font-size: 0.8rem; font-weight: 600;
+      color: var(--accent-dark); background: var(--accent-soft);
+      padding: 4px 12px; border-radius: 999px;
+    }
+
+    /* ---------- Portfolio ---------- */
+    .project-card { text-align: left; }
+    .project-top {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 14px;
+    }
+    .project-thumb {
+      width: 54px; height: 54px; border-radius: 12px; flex-shrink: 0;
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+    }
+    .project-tags { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 20px; }
+    .tag {
+      font-size: 0.75rem; font-weight: 600; color: var(--muted);
+      background: var(--bg); border: 1px solid var(--border);
+      padding: 4px 12px; border-radius: 999px;
+    }
+
+    /* ---------- Pricing ---------- */
+    .price-card { display: flex; flex-direction: column; }
+    .price {
+      font-size: 1.7rem; font-weight: 800; color: var(--text); margin: 14px 0 4px;
+    }
+    .price small { font-size: 0.95rem; font-weight: 600; color: var(--muted); }
+    .price-card ul { list-style: none; margin: 18px 0 24px; flex-grow: 1; }
+    .price-card li {
+      display: flex; align-items: flex-start; gap: 10px;
+      color: var(--muted); font-size: 0.92rem; padding: 6px 0;
+    }
+    .check { color: var(--success); font-weight: 700; }
+    .price-card.featured { border: 2px solid var(--accent); position: relative; }
+    .badge-popular {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 700;
+      padding: 4px 14px; border-radius: 999px; white-space: nowrap;
+    }
+    .price-card .btn { width: 100%; }
+
+    /* ---------- Contact ---------- */
+    .contact-wrap {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: start;
+    }
+    .contact-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 32px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 7px;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 12px 14px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: 0.95rem; font-family: inherit;
+      background: var(--bg); color: var(--text); transition: border-color 0.2s ease;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--accent);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group .btn { width: 100%; }
+    .contact-info-card {
+      background: var(--accent); color: #fff; border-radius: 16px; padding: 32px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .contact-info-card h3 { font-size: 1.3rem; }
+    .contact-info-card p { color: #dbeafe; font-size: 0.95rem; }
+    .contact-info-card .btn-whatsapp { margin-top: 10px; align-self: flex-start; }
+    .contact-points { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.92rem; }
+    .contact-points li { display: flex; align-items: center; gap: 10px; }
+
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid var(--border); padding: 28px 0; }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 0.9rem;
+    }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--accent); }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--text); color: #fff; padding: 12px 22px; border-radius: 10px;
+      font-size: 0.9rem; opacity: 0; transition: all 0.3s ease; z-index: 200;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 860px) {
+      .grid-3 { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .contact-wrap { grid-template-columns: 1fr; }
+      .nav-links {
+        position: absolute; top: 68px; left: 0; right: 0;
+        background: #ffffff; flex-direction: column; gap: 0;
+        border-bottom: 1px solid var(--border);
+        display: none; padding: 10px 20px;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; text-align: center; }
+      .nav-links a { display: block; padding: 13px 0; font-size: 1rem; }
+      .menu-toggle { display: block; }
+      .nav-cta { display: none; }
+      .hero { padding: 60px 0 50px; }
+      section { padding: 54px 0; }
+    }
+  </style>
+  <meta property="og:image" content="https://bolt.new/static/og_default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="logo"><span class="logo-badge">SK</span> Shahid Khan</a>
+      <nav>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="#contact" class="btn btn-primary nav-cta">Hire Me</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container">
+      <span class="hero-tag">Available for freelance projects</span>
+      <h1>I build fast, modern websites &amp; <span>AI web apps</span> for your business</h1>
+      <p>From landing pages that convert to custom web apps and AI-powered tools — delivered fast, clean, and ready to grow with you.</p>
+      <div class="hero-actions">
+        <a href="#portfolio" class="btn btn-primary">View My Work</a>
+        <a href="https://wa.me/923349219122" target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp Me</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <h2>Services</h2>
+        <p>Everything you need to get your business online and working smarter.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">&#128196;</div>
+          <h3>Business &amp; Shop Landing Pages</h3>
+          <p>Fast, mobile-friendly landing pages for your business or shop. Clear design, quick load times, and built to turn visitors into customers.</p>
+          <span class="card-meta">3–5 days delivery</span>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#9881;&#65039;</div>
+          <h3>Custom Web Apps</h3>
+          <p>To-do lists, booking systems, forms, dashboards — custom web apps that do exactly what your workflow needs.</p>
+          <span class="card-meta">Built to your spec</span>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#129302;</div>
+          <h3>AI-Powered Tools &amp; Automation</h3>
+          <p>Chatbots, content generators, and workflow automation powered by AI — save hours of manual work every week.</p>
+          <span class="card-meta">Modern AI stack</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio" class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Portfolio — Live Work</h2>
+        <p>Real projects you can open and try right now. More coming soon.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card project-card">
+          <div class="project-top">
+            <div class="project-thumb">&#9989;</div>
+            <div>
+              <h3>Task Manager App</h3>
+              <span class="tag">Live Project</span>
+            </div>
+          </div>
+          <p>Persistent to-do app with add, complete, delete, and localStorage support — your tasks stay saved even after closing the browser.</p>
+          <div class="project-tags">
+            <span class="tag">Vanilla JS</span>
+            <span class="tag">localStorage</span>
+            <span class="tag">Responsive</span>
+          </div>
+          <a href="https://todo-list-app-ho1p.bolt.host" target="_blank" rel="noopener" class="btn btn-primary">Open Live Demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <h2>Pricing</h2>
+        <p>Simple, honest pricing in PKR and USD. No hidden fees.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card price-card">
+          <h3>Starter Landing Page</h3>
+          <div class="price">5,000 PKR <small>($18)</small></div>
+          <ul>
+            <li><span class="check">&#10003;</span> Single-page website</li>
+            <li><span class="check">&#10003;</span> Mobile-friendly design</li>
+            <li><span class="check">&#10003;</span> Contact / WhatsApp button</li>
+            <li><span class="check">&#10003;</span> 3–5 days delivery</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline">Get Started</a>
+        </div>
+        <div class="card price-card featured">
+          <span class="badge-popular">Most Popular</span>
+          <h3>Standard Business Site</h3>
+          <div class="price">12,000 PKR <small>($45)</small></div>
+          <ul>
+            <li><span class="check">&#10003;</span> Up to 5 pages</li>
+            <li><span class="check">&#10003;</span> Custom design &amp; branding</li>
+            <li><span class="check">&#10003;</span> Services + gallery sections</li>
+            <li><span class="check">&#10003;</span> Fast loading &amp; SEO basics</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Get Started</a>
+        </div>
+        <div class="card price-card">
+          <h3>Custom Web App</h3>
+          <div class="price">25,000+ PKR <small>($90+)</small></div>
+          <ul>
+            <li><span class="check">&#10003;</span> Booking, to-do, forms &amp; more</li>
+            <li><span class="check">&#10003;</span> Data saving &amp; accounts</li>
+            <li><span class="check">&#10003;</span> AI features on request</li>
+            <li><span class="check">&#10003;</span> Ongoing support available</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <p>Tell me about your project and I'll reply on WhatsApp — usually within a few hours.</p>
+      </div>
+      <div class="contact-wrap">
+        <div class="contact-card">
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="details">Project Details</label>
+              <textarea id="details" name="details" placeholder="Tell me what you need — type of site, features, deadline..." required></textarea>
+            </div>
+            <div class="form-group">
+              <button type="submit" class="btn btn-whatsapp">Send via WhatsApp</button>
+            </div>
+          </form>
+        </div>
+        <div class="contact-info-card">
+          <h3>Prefer to chat directly?</h3>
+          <p>Message me on WhatsApp and let's discuss your project — no forms, no waiting.</p>
+          <ul class="contact-points">
+            <li>&#9889; Fast replies, usually within hours</li>
+            <li>&#128231; Email: shahid@example.com</li>
+            <li>&#127760; Remote work, worldwide clients</li>
+          </ul>
+          <a href="https://wa.me/923349219122" target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp Me Directly</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <span>Copyright 2026 Shahid Khan. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      // Mobile menu
+      var toggle = document.getElementById('menuToggle');
+      var links = document.getElementById('navLinks');
+      toggle.addEventListener('click', function () {
+        var open = links.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      links.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') links.classList.remove('open');
+      });
+
+      // Contact form -> WhatsApp
+      var form = document.getElementById('contactForm');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('name').value.trim();
+        var email = document.getElementById('email').value.trim();
+        var details = document.getElementById('details').value.trim();
+        if (!name || !email || !details) {
+          showToast('Please fill in all fields.');
+          return;
+        }
+        var text =
+          'Hi Shahid! I want to discuss a project.\n\n' +
+          'Name: ' + name + '\n' +
+          'Email: ' + email + '\n\n' +
+          'Project Details:\n' + details;
+        window.open('https://wa.me/923349219122?text=' + encodeURIComponent(text), '_blank');
+        showToast('Opening WhatsApp with your message...');
+        form.reset();
+      });
+
+      function showToast(msg) {
+        var toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(function () { toast.classList.remove('show'); }, 3000);
+      }
+    })();
+  </script>
+</body>
+</html>
