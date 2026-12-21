@@ -22,7 +22,7 @@
 ## Decisions, constraints & rationale
 
 - Pure static page, no build step, instant load; no database/Supabase/env setup — contact handled entirely via WhatsApp deep links.
-- Real WhatsApp number now wired into all three contact points (hero button, direct contact button, pre-filled form message); stored only as wa.me links in code. Never expose credentials, tokens, or secrets in page or memory.
+- Real contact details wired in: WhatsApp number as wa.me links across hero, contact button, and pre-filled form message; real email shahidkhang0066@gmail.com replaced the placeholder in the contact section. Never expose credentials, tokens, or secrets in page or memory.
 - Live portfolio links out to real demos (e.g. Task Manager App on bolt.host).
 
 ## Open questions & assumptions
